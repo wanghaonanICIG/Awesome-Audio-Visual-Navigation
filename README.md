@@ -11,7 +11,7 @@ A curated reading list on embodied audio-visual navigation, with Chinese researc
 
 ## Contents
 
-[导读](#overview) · [专题综述](docs/survey.md) · [任务与评测](docs/benchmarks.md) · [相关综述](#surveys) · [主线论文](#papers) · [支撑研究](docs/related.md) · [项目](#projects) · [引用](#citation) · [贡献](#contributions)
+[导读](#overview) · [原理图解](#visual-guide) · [专题综述](docs/survey.md) · [任务与评测](docs/benchmarks.md) · [相关综述](#surveys) · [主线论文](#papers) · [支撑研究](docs/related.md) · [项目](#projects) · [引用](#citation) · [贡献](#contributions)
 
 **按年份读主线**　[2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023) · [2022](#2022) · [2021](#2021) · [2020](#2020) · [2014](#2014)
 
@@ -36,6 +36,62 @@ A curated reading list on embodied audio-visual navigation, with Chinese researc
 | 如何规划部署实验？ | [SoundSpaces 2.0](https://arxiv.org/abs/2206.08312) → [频带自适应迁移](https://arxiv.org/abs/2405.02821) → [BCNav](https://arxiv.org/abs/2609.37084) | 声学误差与运动控制误差应怎样分别测量 |
 
 **想先看实验？** 从[同一数据集上的单源、混合声与噪声对照](docs/benchmarks.md#evidence)开始，再看[为什么相同的 1 米阈值可能代表不同任务](docs/benchmarks.md#protocols)。
+
+## Visual guide
+
+**五张图读懂视听导航**　[任务演变](#任务演变) · [双耳定位](#双耳定位) · [静音记忆](#静音记忆) · [多声源干扰](#多声源干扰) · [多模态地图](#多模态地图)　｜　[跳到论文年表 ↓](#papers)
+
+### 任务演变
+
+**当目标不再持续发声，机器人还剩下哪些线索？** 先看黄线和蓝线的交界，再看红色网格点是否还在。
+
+![三种任务的俯视路线对照。AVN 沿网格持续听声，SAVN 在静音后沿网格寻找目标，SAVN-CE 允许连续空间移动。](assets/figures/tasks.jpg)
+
+从左到右，紫色起点和绿色终点之间的约束发生了两次变化。图 a 中机器人全程能听见目标。图 b 中铃声提前停止，剩下的蓝色路段需要靠记忆和视觉完成。图 c 中机器人还可以在网格点之间移动，需要随着自身位姿变化更新目标估计。
+
+*图源 · Yichen Zeng 等，[SAVN-CE](https://arxiv.org/abs/2603.19660)，CVPR 2026。[作者原图](https://github.com/yichenzeng24/SAVN-CE/blob/c6fc43034d6290f0794c8dd23befe5ad2f97923f/assets/figs/fig0.png)转为白底 JPEG，便于深色模式阅读。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)*
+
+### 双耳定位
+
+**换一段从未听过的铃声，模型还能找到电话吗？** SA2GVAN 让两个辅助任务分别控制模型应该保留和弱化的信息。
+
+![SA2GVAN 网络结构。深度图与双耳声谱图经过编码和时序建模，位置预测与带梯度反转的音频分类分支共同约束导航策略。](assets/figures/sa2gvan.png)
+
+看**绿色分支**的反向箭头。分类器努力识别声音类别，梯度反转让音频编码器朝相反方向学习，降低特征对类别的依赖。**红色分支**同时要求模型预测声源位置。这样即使换了音色，右侧策略网络仍有空间线索可用。若任务要求从多个声源中认出电话，类别信息就又有了价值。
+
+*图源 · Hongcheng Wang 等，[SA2GVAN](https://arxiv.org/abs/2304.10773)，IEEE RA-L 2023。[作者网络图 PDF](https://github.com/wwwwwyyyyyxxxxx/SA2GVAN/blob/4e7ed4f6cba4ae266a0bf2e64564a447e9f7cd0e/assets/Network16.pdf)整页转为 PNG。[项目许可](https://github.com/wwwwwyyyyyxxxxx/SA2GVAN/blob/4e7ed4f6cba4ae266a0bf2e64564a447e9f7cd0e/LICENSE)*
+
+### 静音记忆
+
+**铃声停止后，机器人又转了一个弯。刚才在右边的目标现在在哪儿？** MAGNet 将估计目标和选择动作分成两条相互连接的路径。
+
+![MAGNet 下方的目标描述网络整合历史声音、动作和位姿，上方的策略网络将目标描述与场景记忆结合后选择动作。](assets/figures/magnet.png)
+
+从**下方的 Episodic Memory** 开始读。模型结合双耳音频、动作和位姿，推断目标的类别、方向和距离。沿向上的箭头看，目标描述进入 **Scene Memory**，与视觉等观测一起供策略选择下一步。这样，听到铃声时记录的方向就能随机器人转身而更新。[用一次 90° 转弯手算位置变化 →](docs/survey.md#memory)
+
+*图源 · Yichen Zeng 等，[SAVN-CE / MAGNet](https://arxiv.org/abs/2603.19660)，CVPR 2026。[作者原图](https://github.com/yichenzeng24/SAVN-CE/blob/c6fc43034d6290f0794c8dd23befe5ad2f97923f/assets/figs/fig2.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)*
+
+### 多声源干扰
+
+**走到声音附近，就算找对目标了吗？** 同一行的四个智能体面对相同的场景。绿色方块是起点，红色方块是目标，黄色方块是背景噪声源，黄色圆形箭头标出最终位置与朝向。
+
+![ENMuS³ 论文附录的噪声场景轨迹对照。两行分别展示四种方法在同一组起点、目标和干扰声条件下的行走路线。](assets/figures/enmus.png)
+
+看第二行。前三种方法的终点都在下方的绿色起点附近。最右列的蓝色轨迹先向上延伸，再沿横向走廊向右，经过一处黄色噪声源后抵达红色目标附近。轨迹能显示策略在哪里走出了不同的路线，但两个示例无法代表总体表现。[对照同一论文的成功率、路程和动作数 →](docs/benchmarks.md#evidence)
+
+*图源 · Zhanbo Shi 等，[ENMuS³](https://ojs.aaai.org/index.php/AAAI/article/view/33608)，AAAI 2025。截取自[论文附录](https://github.com/ZhanboShiAI/ENMuS/blob/2cf856cd4c8c604edee232c1180e299ca96a112c/Appendix.pdf)第 4 页图 2 的列标题和前两行。*
+
+### 多模态地图
+
+**“走到玻璃破碎声和这张照片所示位置的中间。”** 这条指令给了两个参照物，目的地本身可以完全无声。
+
+![AVLMaps 实机场景。机器人在地图中检索玻璃破碎声和参考图像的位置，再沿蓝色路线前往二者之间的绿色目标点。](assets/figures/avlmaps.png)
+
+看右上角的小地图。AVLMaps 把声音和图像关联到同一组三维坐标，分别找出红、蓝两个参照点，再根据语言中的“中间”确定绿色目标。即使房间里还有敲门声和婴儿哭声，规划器也有明确的目的地。[进一步了解语言如何指定目标 →](docs/survey.md#language)
+
+*图源 · Chenguang Huang 等，[AVLMaps](https://arxiv.org/abs/2303.07522)，ISER 2023。[作者原图](https://github.com/avlmaps/AVLMaps/blob/66097b99465b1e448f03fd452d1bcc83aa58d87a/media/cover_lady_cropped.png) · [MIT 许可](assets/figures/AVLMaps-LICENSE.txt)*
+
+[回到目录 ↑](#contents) · [继续阅读专题综述 →](docs/survey.md)
 
 ## Surveys
 
