@@ -419,4 +419,9 @@ A curated reading list on embodied audio-visual navigation, with Chinese researc
 
 欢迎提交 Issue 或 Pull Request。请附英文原题、年份与出处、论文稳定链接、作者项目或数据地址，并用一句话说明**声音如何改变动作或评测结果**。若工作已有预印本，请更新原记录。新增论文时请同步更新对应的 Markdown 列表、CSV 与 BibTeX。
 
+**提交前可离线检查。** 在仓库根目录运行 `python3 scripts/check_catalog.py`（Python 3.8+ 和 [Pandoc](https://github.com/jgm/pandoc)，已用 Pandoc 3.1.11.1 验证）。脚本检查重复条目、CSV 与 BibTeX 的题录、Markdown 列表与篇数，以及本地文件和锚点。它不会访问外部网站，论文和项目链接仍需人工核对。
+
+- 新增论文时沿用相邻条目的两行格式。CSV 的 `section` 填主线、综述或支撑。主线按年份放进本页，支撑研究放入 [related.md](docs/related.md) 的对应主题。没有项目链接时，`project_url` 留空。
+- 如果会议论文集次年出版，CSV 和列表用会议年，BibTeX 的 `booktitle` 写明会议年，`year` 用出版年。可参考 `jain2025anavi`。最后同步页首徽章和[收录统计](#scope-and-sources)。
+
 [回到目录 ↑](#contents)
