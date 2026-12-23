@@ -418,7 +418,7 @@ A curated reading list on embodied audio-visual navigation, with Chinese researc
 检索词包括 *audio-visual navigation*、*semantic AudioGoal*、*sound source navigation*、*robot audition*、*active listening*、*acoustic mapping*。结合作者仓库、公开摘要、会议目录和引文索引筛选。这是按问题组织的选读，不保证穷尽文献。部分条目仅核对了题录、摘要或项目页，论文链接未全部逐页访问。文中的实验数值均注明出处，未自行复现实验。
 
 - 组织形式参考 [Awesome Causal Reinforcement Learning](https://github.com/libo-huang/Awesome-Causal-Reinforcement-Learning)。
-- 预印本元数据与摘要参考 [ArxivDB](https://github.com/guanqun-yang/ArxivDB)。部分书目、DOI 和资源线索整理自 [xiaoxu819 的 AVN 文献库](https://github.com/xiaoxu819/Awesome-Audio-Visual-Navigation)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。本库重新筛选、分组并撰写中文解读，统一了链接和引用格式。
+- 本次按 arXiv 编号核对论文题名和作者顺序，使用 [ArxivDB 的数据快照](https://github.com/guanqun-yang/ArxivDB/tree/13112ff44afb98b80eda34bde8e157936d49453f/data)（数据日期 2026-12-22）。会议、期刊和页码另查出版记录或作者提供的引用信息。部分书目、DOI 和资源线索整理自 [xiaoxu819 的 AVN 文献库](https://github.com/xiaoxu819/Awesome-Audio-Visual-Navigation)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。本库重新筛选、分组并撰写中文解读，统一了链接和引用格式。
 - 交叉查找还参考了 [Audio-visual navigation papers](https://github.com/zhibinQiu/audio-visual-navigation-papers)、[Awesome Audio-Visual Embodied Navigation](https://github.com/983632847/Awesome-Audio-Visual-Navigation)、[Embodied Audio](https://github.com/wentaoL86/Embodied-Audio) 和 [AV-EAI Survey](https://github.com/Cj1hao/Awesome_AVEI)。
 
 ## Contributions
