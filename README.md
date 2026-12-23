@@ -199,7 +199,7 @@ A curated reading list on embodied audio-visual navigation, with Chinese researc
 
 - **arXiv 2025** · [Multimodal Perception for Goal-oriented Navigation: A Survey](https://arxiv.org/abs/2504.15643) · I-Tak Ieong<br>
   从目标信息与推理方式比较视觉、语言和听觉导航，适合先弄清 AudioGoal 在导航任务中的位置。
-- **arXiv 2025** · [A Review on Sound Source Localization in Robotics: Focusing on Deep Learning Methods](https://arxiv.org/abs/2507.01143) · Reza Jalayer<br>
+- **Applied Sciences 2025** · [A Review on Sound Source Localization in Robotics: Focusing on Deep Learning Methods](https://arxiv.org/abs/2507.01143) · Reza Jalayer<br>
   从移动机器人的约束出发，对照传统阵列算法和深度学习声源定位方法。
 - **IJCNLP–AACL 2025** · [ASAudio: A Survey of Advanced Spatial Audio Research](https://arxiv.org/abs/2508.10924) · Zhiyuan Zhu · [项目](https://github.com/dieKarotte/ASAudio)<br>
   覆盖空间音频的感知与生成，便于追查双耳音频、全景声和空间推理数据集。
@@ -386,6 +386,7 @@ A curated reading list on embodied audio-visual navigation, with Chinese researc
 
 以下为补充项目，未计入论文总数。请以项目页面公布的代码和数据状态为准。
 
+- [SoundSpaces AudioGoal 组件对照实验](https://github.com/ty3482/soundspaces-avnav) · 比较视听编码器、记忆和规划器。适合对照同一检查点在接入地图规划前后的表现。读结果时留意它与原论文在训练步数、声音划分上的差异。
 - [Multi-SAVN: Multi-Goal Semantic Audio-Visual Navigation in Continuous Environments](https://github.com/yichenzeng24/Multi-SAVN) · 多个目标在不同时间发声或沉默，Multi-MAGNet 把目标估计和场景布局写入同一张地图，以决定连续环境中的访问顺序。
 - [SPARK-AVN: Task-Free Continual Audio-Visual Navigation](https://github.com/SheldonWongww/SPARK-AVN) · 提供 C-AVN 的单声源和多声源回合、预训练权重与训练脚本，可研究没有显式任务边界的持续学习。
 - [ACCESSWAY: Audio-Visual Corner Cases for Accessible Wayfinding](https://github.com/InSAI-Lab/AccessWay) · 面向无障碍出行的纯测试基准，覆盖 12 类特殊情境，除到达目标外还考查风险识别与预警延迟。
