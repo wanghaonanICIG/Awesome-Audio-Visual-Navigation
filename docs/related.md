@@ -2,7 +2,7 @@
 
 [返回主线](../README.md#papers) · [方法综述](survey.md) · [评测指南](benchmarks.md) · [CSV](../papers.csv) · [BibTeX](../references.bib)
 
-这里收录 79 篇可用于构建或诊断导航系统的研究。阅读时注意每项工作的**输出和评测单位**。测向误差、分离质量、重建精度和到达率分别回答不同问题。
+这里收录 82 篇可用于构建或诊断导航系统的研究。阅读时注意每项工作的**输出和评测单位**。测向误差、分离质量、重建精度和到达率分别回答不同问题。
 
 [机器人听觉](#机器人听觉) · [听觉导航](#听觉导航) · [主动感知](#主动感知) · [视听建图](#视听建图) · [回声几何](#回声几何) · [空间听觉](#空间听觉) · [视听定位](#视听定位) · [声场建模](#声场建模) · [声学约束](#声学约束) · [语音指令](#语音指令) · [环境评测](#环境评测)
 
@@ -119,6 +119,8 @@
   对照直达声和混响、双耳与一阶全景声，检验模型能否区分听者自身运动与声源运动。
 - **arXiv 2026** · [BL3SS: Binaural Localization Beyond Geometric Limitations and Room Reverberation](https://arxiv.org/abs/2612.03887) · Hongju Jeong · [项目](https://github.com/kaistss/BL3SS)<br>
   BL3SS 结合单耳频谱与双耳差异，在混响中同时定位多个声源。评测单列前后混淆率和俯仰角误差，便于区分测向失败的原因。
+- **arXiv 2026** · [Supervising Sound Localization by In-the-wild Egomotion](https://arxiv.org/abs/2610.01388) · Anna Min<br>
+  用视频估计相机运动，要求不同时间预测的声源方向与相机运动相符，给真实双耳录音提供弱监督。
 - **IROS 2025** · [Single-Microphone-Based Sound Source Localization for Mobile Robots in Reverberant Environments](https://doi.org/10.1109/IROS60139.2025.11246992) · Jiang Wang · [项目](https://github.com/JiangWAV/single-mic-SSL)<br>
   移动机器人用单麦克风估计混响环境中的声源距离，再用扩展卡尔曼滤波融合多次观测。
 - **ICASSP 2024** · [Fusion of Audio and Visual Embeddings for Sound Event Localization and Detection](https://arxiv.org/abs/2312.09034) · Davide Berghi · [项目](https://github.com/dberghi/AV-SELD)<br>
@@ -133,6 +135,8 @@
   提供真实场景空间音频、同步视频和声事件时空标注，可单独检验导航系统的事件检测与测向能力。
 - **Interspeech 2023** · [Spatial LibriSpeech: An Augmented Dataset for Spatial Audio Learning](https://doi.org/10.21437/Interspeech.2023-2117) · Miguel Sarabia · [项目](https://github.com/apple-aiml-research/ml-spatial-librispeech)<br>
   在大量模拟房间中生成带声源位置、说话朝向和几何标签的空间语音，用于控制干扰与混响的测向实验。
+- **ECCV 2022** · [Sound Localization by Self-Supervised Time Delay Estimation](https://arxiv.org/abs/2204.12489) · Ziyang Chen · [项目](https://github.com/IFICL/stereocrw)<br>
+  用左右声道之间的往返匹配学习时差。多人同时说话时，再给定一张人脸，估计对应说话者的双耳时差。
 - **Frontiers in Robotics and AI 2022** · [ODAS: Open embeddeD Audition System](https://doi.org/10.3389/frobt.2022.854444) · François Grondin · [项目](https://github.com/introlab/odas)<br>
   提供适配嵌入式硬件的声源定位、跟踪、分离和后滤波工具，便于搭建机器人听觉前端。
 - **Robotics and Autonomous Systems 2019** · [Lightweight and Optimized Sound Source Localization and Tracking Methods for Open and Closed Microphone Array Configurations](https://arxiv.org/abs/1812.00115) · François Grondin · [项目](https://github.com/introlab/odas)<br>
@@ -163,6 +167,8 @@
 
 **换一处位置会听到什么？**
 
+- **arXiv 2026** · [AcouSplat: Feed-Forward Acoustic Gaussian Fields for Novel-View Binaural Synthesis](https://arxiv.org/abs/2612.03694) · Hakan Çapuk · [项目](https://cyberiada.github.io/AcouSplat/)<br>
+  AcouSplat 在深度观测提供的空间位置上建立声学高斯场，用少量已有录音合成新位姿的双耳声音。可对照有无显式几何时左右声级的重建误差。
 - **arXiv 2026** · [AudioWorldSim: Realistic Binaural Audio Datasets For World Models](https://arxiv.org/abs/2608.21075) · Luis Vitor Zerkowski · [项目](https://github.com/Luizerko/AudioWorldSim)<br>
   在 SoundSpaces 2.0 上自动采样随机导航轨迹并合成连续双耳音频，为听觉世界模型提供训练数据。
 - **NeurIPS 2025** · [Resounding Acoustic Fields with Reciprocity](https://arxiv.org/abs/2510.20602) · Zitong Lan · [项目](https://github.com/penn-waves-lab/AVR)<br>
