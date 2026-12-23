@@ -24,6 +24,8 @@
 
 **一个可运行的回合需要多种资产。** 以离散 SoundSpaces 为例，场景网格决定能看到什么，导航图决定可以走到哪里，单声道素材与指定收发位置及朝向的 RIR 卷积后得到双耳信号，回合文件再指定起点与目标。只拿到房间网格或一组音频都不足以复现整套基准。使用和再分发数据前请分别核对[作者列出的许可](https://github.com/facebookresearch/sound-spaces#license)。
 
+**复现旧权重前，先查观测是怎样生成的。** [SoundSpaces 安装说明](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/INSTALLATION.md#L10-L48) 的常规安装使用 Habitat-Lab v0.2.2，但为匹配 1.0 的预训练模型，生成观测缓存时要求临时将 Habitat-Sim 和 Habitat-Lab 都切到 v0.1.7。另一处容易漏记的是声学材质。[SAVN-CE 的默认实现](https://github.com/yichenzeng24/SAVN-CE/blob/c6fc43034d6290f0794c8dd23befe5ad2f97923f/savnce/sims/savnce_simulator.py#L451-L468) 关闭了材质建模。若要比较墙面吸声差异，先按[作者说明](https://github.com/yichenzeng24/SAVN-CE/blob/c6fc43034d6290f0794c8dd23befe5ad2f97923f/INSTALLATION.md#L100-L108)核对开关和材质文件。
+
 ## Protocols
 
 ### 先比输入，再比停止规则
@@ -32,16 +34,23 @@
 
 | 任务与配置 | 到底给了什么信息 | 空间或时间设置 | 先检查哪一项 |
 | --- | --- | --- | --- |
-| [AudioGoal](https://github.com/facebookresearch/sound-spaces/blob/main/configs/audionav/av_nav/mp3d/audiogoal.yaml) | 以声谱图提供目标线索，视觉输入另选 | MP3D 网格 1 m，最多 500 步 | 基线用 RGB、深度还是无视觉输入 |
-| [AudioPointGoal](https://github.com/facebookresearch/sound-spaces/blob/main/configs/audionav/av_nav/mp3d/audiopointgoal.yaml) | 另给二维极坐标形式的相对目标信息 | 同样可用 MP3D 网格 | 额外的方向和距离显著改变定位难度 |
-| [Semantic AudioGoal / SAVi](https://github.com/facebookresearch/sound-spaces/blob/main/configs/semantic_audionav/savi/mp3d/semantic_audiogoal.yaml) | 语义物体可只短暂发声，策略可学习位置与类别 | 网格 1 m，停止距离阈值 1 m，距离目标为 VIEW_POINTS | 检查哪些信号仅用于训练监督 |
-| [SAVN-CE / MAGNet](https://github.com/yichenzeng24/SAVN-CE/blob/main/configs/savnce/magnet/mp3d/savnce_clean.yaml) | 连续位姿上的双耳观测与自运动 | 前进 0.25 m，转向 15°，每步 0.25 s，距离目标为 POINT，阈值 1 m | 位置连续仍可使用离散动作，500 步的运动预算与旧任务不同 |
+| [AudioGoal](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/configs/audionav/av_nav/mp3d/audiogoal.yaml) | 以声谱图提供目标线索，视觉输入另选 | MP3D 网格 1 m，最多 500 步 | 基线用 RGB、深度还是无视觉输入 |
+| [AudioPointGoal](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/configs/audionav/av_nav/mp3d/audiopointgoal.yaml) | 另给二维极坐标形式的相对目标信息 | 同样可用 MP3D 网格 | 额外的方向和距离显著改变定位难度 |
+| [Semantic AudioGoal / SAVi](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/configs/semantic_audionav/savi/mp3d/semantic_audiogoal.yaml) | 语义物体可只短暂发声，策略可学习位置与类别 | 网格 1 m，停止距离阈值 1 m，距离目标为 VIEW_POINTS | 检查哪些信号仅用于训练监督 |
+| [SAVN-CE / MAGNet](https://github.com/yichenzeng24/SAVN-CE/blob/c6fc43034d6290f0794c8dd23befe5ad2f97923f/configs/savnce/magnet/mp3d/savnce_clean.yaml) | 连续位姿上的双耳观测与自运动 | 前进 0.25 m，转向 15°，每步 0.25 s，距离目标为 POINT，阈值 1 m | 位置连续仍可使用离散动作，500 步的运动预算与旧任务不同 |
 | [DAV-Nav](https://github.com/robot-learning-freiburg/Dav-Nav) | 声源可以移动，还可能有噪声和干扰 | 记录目标与机器人速度、运动轨迹 | 追踪成功时刻与静态目标的最短路径定义能否对应 |
 | [多目标导航](https://github.com/yichenzeng24/Multi-SAVN) | 多个发声物体都需要访问，声音可能在时间上重叠 | 记录目标数量、访问顺序和全程预算 | 单个目标到达率与整组完成率不能混用 |
 
-**同为 1 米，终点集合可以不同。** SAVi 的上述配置计算到候选视点的距离，SAVN-CE 的上述配置计算到目标点的距离。设一台机器人停在柜子前，到最近合格视点为 0.4 m，到目标点为 1.2 m。假定其他条件均满足，按前一种口径可以成功，后一种则失败。这个例子是示意数值。
+### 离目标恰好 1 米，执行 STOP 算成功吗？
 
-**传感器清单也不等同于推理输入。** 任务配置可能同时登记训练标签、评测信息和实际观测。可从 [SAVi 的策略实现](https://github.com/facebookresearch/sound-spaces/blob/main/ss_baselines/savi/ppo/policy.py#L383-L399) 追踪类别与位置估计如何进入模型，再检查训练器是否在测试时提供了真值。
+在表中两个语义寻声配置下，**恰好 1 米都算失败**。[Habitat-Lab v0.2.2](https://github.com/facebookresearch/habitat-lab/blob/v0.2.2/habitat/tasks/nav/nav.py#L543-L557) 和 [SAVN-CE 自带的实现](https://github.com/yichenzeng24/SAVN-CE/blob/c6fc43034d6290f0794c8dd23befe5ad2f97923f/habitat/tasks/nav/nav.py#L544-L558) 都要求调用 `STOP` 且距离**严格小于**阈值。再问一句，离哪里还有 1 米？
+
+- **SAVi 按候选视点计。** `VIEW_POINTS` 取出[候选视点的位置](https://github.com/facebookresearch/habitat-lab/blob/v0.2.2/habitat/tasks/nav/nav.py#L979-L1004)，[离散模拟器](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/soundspaces/simulator.py#L703-L712)计算到最近视点的最短路径边数乘以网格间距。在上述 1 米网格上，隔一条边是 1 米，站在视点所在节点上才是 0 米。因此要走到某个合格视点节点再停。成功判断本身没有再检查相机此刻朝向哪里。
+- **SAVN-CE 按目标点计。** `POINT` 取出[目标坐标](https://github.com/yichenzeng24/SAVN-CE/blob/c6fc43034d6290f0794c8dd23befe5ad2f97923f/habitat/tasks/nav/nav.py#L1001-L1017)，再求[沿可通行区域的最短距离](https://github.com/yichenzeng24/SAVN-CE/blob/c6fc43034d6290f0794c8dd23befe5ad2f97923f/savnce/sims/savnce_simulator.py#L891-L907)。举例来说，若隔墙直线距离只有 0.6 米，绕门仍需走 2 米，此时停下会失败。穿门后最短距离降到 0.8 米，再停就能成功。
+
+**两边都给 500 步，转弯的代价相同吗？** 假设前方无障碍，先原地转 90°，再直走 1 米，暂不计 `STOP`。[离散模拟器](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/soundspaces/simulator.py#L499-L516)在 1 米网格上用 1 次转向和 1 次前进，共 2 个动作。按表中连续环境的配置，要转 6 次、前进 4 次，共 10 个动作，经过 2.5 秒。在这个连续环境中，若铃声只剩 1 秒，机器人转过 60° 时铃声就停了。
+
+**哪些观测真的进入策略？** 在 [SAVi 的评测循环](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/ss_baselines/savi/ppo/ppo_trainer.py#L845-L860)里，`category` 和 `pointgoal_with_gps_compass` 可用作真值，供记录预测误差。[策略构造目标向量时](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/ss_baselines/savi/ppo/policy.py#L381-L400)按开关读取类别和位置的估计值。再看[拼接输入特征的代码](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/ss_baselines/savi/ppo/policy.py#L439-L450)，只有打开 `_use_category_input` 时，这一步才直接加入类别标签。要判断策略是否拿到了答案，应同时核查任务字段与模型开关。
 
 ## Metrics
 
@@ -64,15 +73,31 @@ $$
 
 **算一遍。** 两个回合中，第一个成功，最短路 6 m、实际 9 m，参考 12 步、实际 24 步。第二个失败。于是 SR 为 50%，SPL 为 33.3%，SNA 为 25%。如果第一回合多原地旋转 6 步，其他条件不变，SPL 仍为 33.3%，SNA 降为 20%。因此只看 SPL 可能漏掉机器人原地找方向的代价。
 
-**SWS 的分母。** [SoundSpaces 的 SWS 实现](https://github.com/facebookresearch/sound-spaces/blob/main/soundspaces/tasks/semantic_audionav_task.py#L214-L234) 将当前成功标记与模拟器的静音标记相乘。若按全部回合取平均，100 回合中有 40 个在静音时结束、其中 20 个成功，则 SWS 为 20%，而静音结束子集的条件成功率为 50%。前者还受策略何时停止的影响。对照 [SoundSpaces 的静音条件](https://github.com/facebookresearch/sound-spaces/blob/main/soundspaces/simulator.py#L334-L335) 与 [SAVN-CE 的起止时间窗](https://github.com/yichenzeng24/SAVN-CE/blob/main/savnce/sims/savnce_simulator.py#L642-L643) 可以看到，某些设定下尚未开始发声也属于无声。研究静音记忆时应另报最后一次听到目标后经过的步数。
+**参考值从哪里来？** [Habitat-Lab 的 SPL 实现](https://github.com/facebookresearch/habitat-lab/blob/v0.2.2/habitat/tasks/nav/nav.py#L588-L622) 在回合开始时读取到目标的距离，随后逐步累加相邻位置间的欧氏距离。[SoundSpaces 的 SNA 实现](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/soundspaces/tasks/nav.py#L185-L201) 从回合元数据读取 `num_action` 作为参考值，每次更新指标都给实际动作计数加一。仅凭路径长度除以前进步长，无法还原转向等动作。另见 [SPL 原始定义](https://arxiv.org/abs/1807.06757)。
 
-进一步核查可读 [SPL 定义](https://arxiv.org/abs/1807.06757)、[Habitat-Lab v0.1.7 的成功判断](https://github.com/facebookresearch/habitat-lab/blob/v0.1.7/habitat/tasks/nav/nav.py#L500-L540) 和 [SoundSpaces 的 SNA 计数](https://github.com/facebookresearch/sound-spaces/blob/main/soundspaces/tasks/nav.py#L165-L202)。
+### SWS 高就说明记忆好吗？
+
+**先查分母。** [SoundSpaces 的 SWS 实现](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/soundspaces/tasks/semantic_audionav_task.py#L214-L234) 将成功标记与静音标记相乘，[SAVi 评测脚本](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/ss_baselines/savi/ppo/ppo_trainer.py#L993-L1005) 对所有已记录的回合取平均。100 回合中有 40 个在静音时结束，其中 20 个成功，则 SWS 为 20%，而静音结束子集的成功率为 50%。即使导航路线不变，晚几步再停也可能改变 SWS。
+
+**再查时间边界。** [SoundSpaces 模拟器](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/soundspaces/simulator.py#L334-L335) 在步计数严格大于 `duration` 时才标记静音。[SAVN-CE 模拟器](https://github.com/yichenzeng24/SAVN-CE/blob/c6fc43034d6290f0794c8dd23befe5ad2f97923f/savnce/sims/savnce_simulator.py#L641-L662) 按左闭右开的发声区间判断。假设每步 0.25 秒，目标从 0.5 秒响到 1.5 秒，起止步就是 2 和 6。第 0、1 步尚未开始，第 2 至 5 步在发声，第 6 步起已经结束。前后两个无声时段都会触发静音标记。
+
+**最后查实际音频。** SAVN-CE 的[静音指标](https://github.com/yichenzeng24/SAVN-CE/blob/c6fc43034d6290f0794c8dd23befe5ad2f97923f/savnce/tasks/nav.py#L67-L88)读的是发声时间窗标记。[音频合成代码](https://github.com/yichenzeng24/SAVN-CE/blob/c6fc43034d6290f0794c8dd23befe5ad2f97923f/savnce/sims/savnce_simulator.py#L828-L880)会把此前的混响尾音累加到后续片段，还可能叠加噪声。若要测静音记忆，应把从未听到目标的回合单列，再按最后一次辨认出目标声到停止之间的时长分组，说明判定方法。
 
 ## Evidence
 
 ### 同一项实验，换个指标会怎样？
 
-下列两组数字均来自 Shi 等的 [AAAI 2025 论文](https://ojs.aaai.org/index.php/AAAI/article/view/33608)及[作者附录第 2 页](https://github.com/ZhanboShiAI/ENMuS/blob/main/Appendix.pdf)。数值沿用原表，SR、SPL 和 SNA 以百分制展示。两组使用不同数据集，解读限于各自表内。
+下列数字来自 Shi 等的 [AAAI 2025 论文](https://ojs.aaai.org/index.php/AAAI/article/view/33608)及[作者附录第 2 页](https://github.com/ZhanboShiAI/ENMuS/blob/2cf856cd4c8c604edee232c1180e299ca96a112c/Appendix.pdf)。数值沿用原表，SR、SPL 和 SNA 以百分制展示。两组实验使用不同数据集，解读限于各自的实验设置。
+
+**先分开看听觉与导航。** 附录表 3 给出了声音事件描述器的方向误差（DE），表 2 给出了完整 ENMuS³ 的导航结果。把 BeDAViN 的各场景类别逐一对齐，可以同时看出“听偏多少度”和“多少次能成功”。
+
+| BeDAViN 场景 | DE（度）↓ | SR ↑ | SPL ↑ |
+| --- | ---: | ---: | ---: |
+| 单声源 | 15.7 | 79.3 | 44.1 |
+| 多声源 | 24.9 | 46.5 | 24.0 |
+| 噪声 | 63.2 | 18.0 | 8.8 |
+
+从单声源到多声源，平均方向误差增加 9.2°，成功率下降 32.8 个百分点。前者按音频帧评估，后者按回合评估。仅有这两张汇总表，还无法判断失败的回合是否恰好来自测向误差最大的片段。可进一步按回合关联首次分岔前的方向误差、选门动作和最终结果。
 
 **实验一 · BeDAViN 上的消融，附录表 2。** 在多声源场景中，去掉声音事件描述器（SEDesc）和去掉多尺度场景记忆 Transformer（MSMT）有不同后果。
 
@@ -94,15 +119,17 @@ $$
 
 ENMuS³ 相对 SAVi 的 SR 优势从 2.0 个百分点缩小到 0.8 个百分点。加入背景噪声后，ENMuS³ 自身下降 14.2 个百分点。若目标是在嘈杂家庭中部署，先测目标环境的干扰分布，可能比依据干净场景的排名选模型更有帮助。
 
+**读表自检。** 按[上面的定义](#metrics)，若回合、权重和量纲相同，单回合的路径与动作折扣都不超过 1，因此 SPL 和 SNA 各自都不能超过 SR。附录表 4 的 Random 行列出 SR 1.4、SPL 3.5，值得回查原始日志或评测口径。这里保留原文数字供核对，未将该行用于方法比较。
+
 ## Checklist
 
 ### 复现一组可解释的结果
 
-1. **锁定任务。** 选取[AV-Nav 的深度测试配置](https://github.com/facebookresearch/sound-spaces/blob/main/ss_baselines/av_nav/config/audionav/mp3d/test_telephone/audiogoal_depth.yaml)或 [SAVi 的训练与评测流程](https://github.com/facebookresearch/sound-spaces/tree/main/ss_baselines/savi)。前者指定 test_telephone、1000 个测试回合和加载检查点配置。核对运行后真正执行的回合数。
+1. **锁定任务。** 选取[AV-Nav 的深度测试配置](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/ss_baselines/av_nav/config/audionav/mp3d/test_telephone/audiogoal_depth.yaml)或 [SAVi 的训练与评测流程](https://github.com/facebookresearch/sound-spaces/tree/main/ss_baselines/savi)。前者指定 test_telephone、1000 个测试回合和加载检查点配置。核对运行后真正执行的回合数。
 2. **固定回合。** 记录场景、起点、目标实例、音频片段、发声时间窗、干扰源与随机种子。在同一组回合上比较模型，分别保留未见房间和未听声音两种划分。
 3. **检查观测。** 在已知声源位于右侧时试听双耳样本，转身后检查左右关系。记录音频窗长、动作耗时、传感器延迟与位姿来源，防止使用动作之后才可见的信息。
 4. **逐层对照。** 至少比较视觉、音频、完整视听。再根据问题加入左右交换、目标静音、真值方位或理想地图。真值输入作为诊断上界单列。
-5. **统一选模。** 在验证集选择检查点，再固定参数跑测试。报告多个种子的波动、失败回合和中断原因。若每栋建筑内有很多相似回合，可按建筑重采样估计区间。
+5. **统一选模与动作选择方式。** 在验证集选择检查点，再固定参数跑测试。[SAVi 的评测循环](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/ss_baselines/savi/ppo/ppo_trainer.py#L801-L820) 虽已调用 `eval()`，仍向策略传入 `deterministic=False`，[按动作分布采样](https://github.com/facebookresearch/sound-spaces/blob/287184fd7067a0385558492716355c54875500ee/ss_baselines/savi/ppo/policy.py#L42-L63)。切换成每步选最大概率动作会改变评测协议。报告多个种子的波动、失败回合和中断原因。若每栋建筑内有很多相似回合，可按建筑重采样估计区间。
 6. **保留轨迹。** 记录首次走错门、最后听到声音、首次进入成功范围与最终 STOP 的时刻，区分定位错误、路径错误和停止错误。
 
 建议每个回合至少记录以下字段，按项目补充传感器标定和环境版本。
