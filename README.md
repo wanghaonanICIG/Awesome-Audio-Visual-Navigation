@@ -1,7 +1,7 @@
 # Awesome Audio-Visual Navigation
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Papers](https://img.shields.io/badge/papers-143-006b68)](#papers)
+[![Papers](https://img.shields.io/badge/papers-148-006b68)](#papers)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-23568a)](#contributions)
 [![Last commit](https://img.shields.io/github/last-commit/wanghaonanICIG/Awesome-Audio-Visual-Navigation)](https://github.com/wanghaonanICIG/Awesome-Audio-Visual-Navigation/commits/main/)
 
@@ -218,7 +218,7 @@ A curated reading list on embodied audio-visual navigation, with Chinese researc
 
 主线按会议举办年或期刊出版年倒序排列。仅列预印本时采用首次提交年。部分会议的论文集次年出版，引用年份以出版记录为准。每条保留英文原题，附第一作者、主题与中文导读。**项目**可能提供代码、数据、演示或说明，具体以作者页面为准。
 
-另见 [75 篇支撑研究](docs/related.md)，涵盖机器人听觉、主动感知、声学建图、生成与评测基础。
+另见 [79 篇支撑研究](docs/related.md)，涵盖机器人听觉、主动感知、声学建图、生成与评测基础。
 
 ### 2026
 
@@ -321,6 +321,8 @@ A curated reading list on embodied audio-visual navigation, with Chinese researc
   SA2GVAN 用两个辅助任务保留空间线索、弱化对声音类别的依赖，并测试新地图和未听过的声音。
 - **IROS 2023** · [Multi-Goal Audio-Visual Navigation Using Sound Direction Map](https://arxiv.org/abs/2308.00219) · Haru Kondoh · `多目标`<br>
   将不同位置听到的声源方向累积到地图上，支持智能体依次寻找多个发声目标。
+- **IROS Learning Robot Super Autonomy Workshop 2023** · [Multi-Sense-Rescuer: Multi-Target Audio-Visual Learning and Navigation in Search and Rescue Scenarios](https://kksinghal.github.io/multi-sense-rescuer/) · Kartik Singhal · `多目标` · [项目](https://github.com/softsys4ai/Multi-Sense-Rescuer)<br>
+  Multi-Sense-Rescuer 将单目标寻声策略迁移到多个声源同时发声的搜救任务，在 Matterport3D 上比较预训练后微调与从头训练的学习速度。
 - **ICCV 2023** · [Omnidirectional Information Gathering for Knowledge Transfer-Based Audio-Visual Navigation](https://arxiv.org/abs/2308.10306) · Jinyu Chen · `知识迁移`<br>
   ORAN 根据教师策略的置信度迁移 PointGoal 寻路能力，并在决策前收集多个方向的视听观测。
 - **ISER 2023** · [Audio Visual Language Maps for Robot Navigation](https://arxiv.org/abs/2303.07522) · Chenguang Huang · `开放词汇` · [项目](https://github.com/avlmaps/AVLMaps)<br>
@@ -408,7 +410,7 @@ A curated reading list on embodied audio-visual navigation, with Chinese researc
 
 ## Scope and sources
 
-本版整理于 **2026-12-23**，共 **143 篇**，其中 60 篇主线、8 篇综述、75 篇支撑研究。条目按工作去重，独立项目另列。85 篇附有作者项目或配套资源入口。主线包括把听觉和视觉用于移动决策的工作、直接支撑这些实验的平台，以及需要到达目标的移动操作。仅评测听觉定位、回声测距、静态视频理解或语音指令跟随的工作列在[支撑研究](docs/related.md)。
+本版整理于 **2026-12-23**，共 **148 篇**，其中 61 篇主线、8 篇综述、79 篇支撑研究。条目按工作去重，独立项目另列。90 篇附有作者项目或配套资源入口。主线包括把听觉和视觉用于移动决策的工作、直接支撑这些实验的平台，以及需要到达目标的移动操作。仅评测听觉定位、回声测距、静态视频理解或语音指令跟随的工作列在[支撑研究](docs/related.md)。
 
 检索词包括 *audio-visual navigation*、*semantic AudioGoal*、*sound source navigation*、*robot audition*、*active listening*、*acoustic mapping*。结合作者仓库、公开摘要、会议目录和引文索引筛选。这是按问题组织的选读，不保证穷尽文献。部分条目仅核对了题录、摘要或项目页，论文链接未全部逐页访问。文中的实验数值均注明出处，未自行复现实验。
 

@@ -2,7 +2,7 @@
 
 [返回主线](../README.md#papers) · [方法综述](survey.md) · [评测指南](benchmarks.md) · [CSV](../papers.csv) · [BibTeX](../references.bib)
 
-这里收录 75 篇可用于构建或诊断导航系统的研究。阅读时注意每项工作的**输出和评测单位**。测向误差、分离质量、重建精度和到达率分别回答不同问题。
+这里收录 79 篇可用于构建或诊断导航系统的研究。阅读时注意每项工作的**输出和评测单位**。测向误差、分离质量、重建精度和到达率分别回答不同问题。
 
 [机器人听觉](#机器人听觉) · [听觉导航](#听觉导航) · [主动感知](#主动感知) · [视听建图](#视听建图) · [回声几何](#回声几何) · [空间听觉](#空间听觉) · [视听定位](#视听定位) · [声场建模](#声场建模) · [声学约束](#声学约束) · [语音指令](#语音指令) · [环境评测](#环境评测)
 
@@ -66,6 +66,8 @@
 
 - **arXiv 2026** · [Active Listening: Learning to Move for Embodied Target Speech Extraction](https://arxiv.org/abs/2612.18140) · Yuanhang Qian<br>
   让移动阵列选择更有利于提取目标语音的位姿，以固定波束形成器研究主动聆听。
+- **arXiv 2026** · [ActListen: Acoustic World Models for 3D LiDAR Sound-Source Segmentation](https://arxiv.org/abs/2611.38645) · Haozhuang Chi · [项目](https://empactlab.github.io/ActListen/)<br>
+  ActListen 预测不同位置可能听到的声音，主动选择下一处聆听点，利用新录音在原始激光雷达点云上分割发声物体。评测关注分割精度。
 - **IROS 2024** · [ActiveRIR: Active Audio-Visual Exploration for Acoustic Environment Modeling](https://arxiv.org/abs/2404.16216) · Arjun Somayazulu · [项目](https://github.com/arjunrs1/active-rir)<br>
   主动选择视听采样位置，用有限的探索预算估计环境中其他位置的房间脉冲响应。
 - **ECCV 2022** · [Active Audio-Visual Separation of Dynamic Sound Sources](https://arxiv.org/abs/2202.00850) · Sagnik Majumder · [项目](https://github.com/SAGNIKMJR/active-AV-dynamic-separation)<br>
@@ -115,6 +117,8 @@
 
 - **arXiv 2026** · [MovingListenerBench: Spatial Audio Reasoning When the Source, the Listener, or Both Move](https://arxiv.org/abs/2612.19604) · Zhengding Luo · [项目](https://github.com/Luo-Zhengding/MovingListenerBench)<br>
   对照直达声和混响、双耳与一阶全景声，检验模型能否区分听者自身运动与声源运动。
+- **arXiv 2026** · [BL3SS: Binaural Localization Beyond Geometric Limitations and Room Reverberation](https://arxiv.org/abs/2612.03887) · Hongju Jeong · [项目](https://github.com/kaistss/BL3SS)<br>
+  BL3SS 结合单耳频谱与双耳差异，在混响中同时定位多个声源。评测单列前后混淆率和俯仰角误差，便于区分测向失败的原因。
 - **IROS 2025** · [Single-Microphone-Based Sound Source Localization for Mobile Robots in Reverberant Environments](https://doi.org/10.1109/IROS60139.2025.11246992) · Jiang Wang · [项目](https://github.com/JiangWAV/single-mic-SSL)<br>
   移动机器人用单麦克风估计混响环境中的声源距离，再用扩展卡尔曼滤波融合多次观测。
 - **ICASSP 2024** · [Fusion of Audio and Visual Embeddings for Sound Event Localization and Detection](https://arxiv.org/abs/2312.09034) · Davide Berghi · [项目](https://github.com/dberghi/AV-SELD)<br>
@@ -163,8 +167,12 @@
   在 SoundSpaces 2.0 上自动采样随机导航轨迹并合成连续双耳音频，为听觉世界模型提供训练数据。
 - **NeurIPS 2025** · [Resounding Acoustic Fields with Reciprocity](https://arxiv.org/abs/2510.20602) · Zitong Lan · [项目](https://github.com/penn-waves-lab/AVR)<br>
   将声源与接收点之间的互易性引入声场重建，约束交换两端位置后的预测。
+- **ICCV 2025** · [Differentiable Room Acoustic Rendering with Multi-View Vision Priors](https://arxiv.org/abs/2504.21847) · Derong Jin · [项目](https://github.com/HuMathe/av-dar)<br>
+  AV-DAR 从多视角图像提取表面材质线索，结合声束追踪模拟反射，用少量实测脉冲响应预测其他位置的房间脉冲响应。
 - **ICLR 2025** · [NeRAF: 3D Scene Infused Neural Radiance and Acoustic Fields](https://arxiv.org/abs/2405.18213) · Amandine Brunetto · [项目](https://amandinebtto.github.io/NeRAF/)<br>
   借助辐射场中的几何和外观信息，同时预测新视点图像和新位置的空间脉冲响应。
+- **CVPR 2024** · [Real Acoustic Fields: An Audio-Visual Room Acoustics Dataset and Benchmark](https://arxiv.org/abs/2403.18821) · Ziyang Chen · [项目](https://github.com/facebookresearch/real-acoustic-fields)<br>
+  Real Acoustic Fields 将多视角图像和收发位置与真实房间内密集测得的脉冲响应配对。接收端使用全向麦克风，适合检验声场模型在未测位置的预测误差。
 - **CVPR 2024** · [AV-RIR: Audio-Visual Room Impulse Response Estimation](https://arxiv.org/abs/2312.00834) · Anton Ratnarajah · [项目](https://github.com/anton-jeran/AV-RIR)<br>
   联合声音与图像估计房间脉冲响应，研究如何从已有录音中恢复房间对声音的影响。
 - **IEEE VR 2024** · [Listen2Scene: Interactive Material-Aware Binaural Sound Propagation for Reconstructed 3D Scenes](https://arxiv.org/abs/2302.02809) · Anton Ratnarajah · [项目](https://github.com/anton-jeran/L2S)<br>
