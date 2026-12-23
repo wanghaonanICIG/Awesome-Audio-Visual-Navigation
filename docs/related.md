@@ -10,7 +10,7 @@
 
 **机器人在哪儿，声源又在哪儿？从趋声控制到声学 SLAM**
 
-- **Applied Sciences 2023** · [Audio-Visual Sound Source Localization and Tracking Based on Mobile Robot for The Cocktail Party Problem](https://doi.org/10.3390/app13106056) · Zhanbo Shi · [项目](https://github.com/ZhanboShiSE/AV-SSLT)<br>
+- **Applied Sciences 2023** · [Audio-Visual Sound Source Localization and Tracking Based on Mobile Robot for The Cocktail Party Problem](https://doi.org/10.3390/app13106056) · Zhanbo Shi · [项目](https://github.com/ZhanboShiAI/AV-SSLT)<br>
   在多人同时说话的情况下，融合移动机器人的视听信息，定位并追踪不同声源。
 - **IEEE TIM 2023** · [Multiple Sound Source Localization Exploiting Robot Motion and Approaching Control](https://doi.org/10.1109/TIM.2023.3298406) · Zhiqing Wang<br>
   把机器人的运动用于多声源定位，进一步考虑如何控制机器人接近声源。
