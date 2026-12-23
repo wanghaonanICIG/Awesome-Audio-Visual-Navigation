@@ -1,7 +1,7 @@
 # Awesome Audio-Visual Navigation
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Papers](https://img.shields.io/badge/papers-142-006b68)](#papers)
+[![Papers](https://img.shields.io/badge/papers-143-006b68)](#papers)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-23568a)](#contributions)
 [![Last commit](https://img.shields.io/github/last-commit/wanghaonanICIG/Awesome-Audio-Visual-Navigation)](https://github.com/wanghaonanICIG/Awesome-Audio-Visual-Navigation/commits/main/)
 
@@ -135,7 +135,7 @@ A curated reading list on embodied audio-visual navigation, with Chinese researc
 | 如何让机器人听懂求助或指令？ | [AVLEN](https://arxiv.org/abs/2210.07940) → [AVLMaps](https://arxiv.org/abs/2303.07522) → [RILA](https://rila-savn.github.io/RILA/) → [RAO-Nav](https://arxiv.org/abs/2609.32224) | 人类回答、地图先验与在线感知各提供了什么 |
 | 如何规划部署实验？ | [SoundSpaces 2.0](https://arxiv.org/abs/2206.08312) → [频带自适应迁移](https://arxiv.org/abs/2405.02821) → [BCNav](https://arxiv.org/abs/2609.37084) | 声学误差与运动控制误差应怎样分别测量 |
 
-**想先看实验？** 从[同一数据集上的单源、混合声与噪声对照](docs/benchmarks.md#evidence)开始，再看[为什么相同的 1 米阈值可能代表不同任务](docs/benchmarks.md#protocols)。
+**想先看实验？** 从[同一数据集上的单源、混合声与噪声对照](docs/benchmarks.md#evidence)开始，试着[用 500 个回合区分百分点和相对增幅](docs/benchmarks.md#d2avn)，再看[为什么相同的 1 米阈值可能代表不同任务](docs/benchmarks.md#protocols)。
 
 ## Visual guide
 
@@ -250,6 +250,8 @@ A curated reading list on embodied audio-visual navigation, with Chinese researc
   CTAN 用双向重建约束视听对齐，再用跨模态时序记忆补充当前观测中缺失的听觉线索。
 - **IEEE SMC 2026** · [Transformer-Based Token Fusion and Dynamic Graph Planning for Audio-Visual Navigation](https://arxiv.org/abs/2609.17421) · Shaohang Wu · `图规划` · [项目](https://github.com/ICIG/TDGP)<br>
   TDGP 先融合视听特征规划局部路径，发生碰撞后从图中删除不可通行的边并重新规划。
+- **arXiv 2026** · [D2AVN: Efficient Direction-Decoupled Audio-Visual Navigation in Multi-Source and Reverberant Soundscapes](https://arxiv.org/abs/2612.30171) · Kaimin Mao · `多声源` · [项目](https://github.com/stephenmao0927/d2avn)<br>
+  D2AVN 先按文本指定的目标估计混合声中的到达方向分布，再结合深度和运动历史判断应该往哪走，区分反射声来向与可通行方向。
 - **arXiv 2026** · [BioAVNav: Emulating Biological Multisensory Integration in a Hierarchical Framework for Audio-Visual Navigation](https://arxiv.org/abs/2612.01439) · Hanyu Liu · `多声源`<br>
   BioAVNav 根据目标身份、空间一致性和任务相关性筛除干扰声，再从多尺度空间记忆中选择有用的历史信息。
 - **arXiv 2026** · [Audio-Visual Rearrangement](https://arxiv.org/abs/2611.30171) · Ruohao Guo · `移动操作`<br>
@@ -385,7 +387,6 @@ A curated reading list on embodied audio-visual navigation, with Chinese researc
 - [Multi-SAVN: Multi-Goal Semantic Audio-Visual Navigation in Continuous Environments](https://github.com/yichenzeng24/Multi-SAVN) · 多个目标在不同时间发声或沉默，Multi-MAGNet 把目标估计和场景布局写入同一张地图，以决定连续环境中的访问顺序。
 - [SPARK-AVN: Task-Free Continual Audio-Visual Navigation](https://github.com/SheldonWongww/SPARK-AVN) · 提供 C-AVN 的单声源和多声源回合、预训练权重与训练脚本，可研究没有显式任务边界的持续学习。
 - [ACCESSWAY: Audio-Visual Corner Cases for Accessible Wayfinding](https://github.com/InSAI-Lab/AccessWay) · 面向无障碍出行的纯测试基准，覆盖 12 类特殊情境，除到达目标外还考查风险识别与预警延迟。
-- [D2AVN: Efficient Direction-Decoupled Audio-Visual Navigation in Multi-Source and Reverberant Soundscapes](https://github.com/stephenmao0927/d2avn) · 项目页与视频展示如何先估计目标声到达方向，再结合深度和运动历史选择行动方向。
 - [Generative Survivor Search](https://github.com/Kwon-Junhyeong/generative-survivor-search) · 搜救机器人从激光雷达局部地图生成未见区域的多种布局，结合麦克风阵列方向观测推断墙后呼救者的位置。
 - [audio-engine-echolocation](https://github.com/adityakaduskar/audio-engine-echolocation) · 用解析声学参考值检验 Steam Audio 和 SoundSpaces 2.0 的渲染结果，并提供回声测距和导航实验。
 - [Acoustic-JEPA and EchoRL](https://github.com/adityakaduskar/acoustic-jepa) · 基于模拟双耳回声训练自监督世界模型，并比较强化学习与基于模型的导航控制器。
@@ -407,7 +408,7 @@ A curated reading list on embodied audio-visual navigation, with Chinese researc
 
 ## Scope and sources
 
-本版整理于 **2026-12-19**，共 **142 篇**，其中 59 篇主线、8 篇综述、75 篇支撑研究。条目按工作去重，独立项目另列。84 篇附有作者项目或配套资源入口。主线包括把听觉和视觉用于移动决策的工作、直接支撑这些实验的平台，以及需要到达目标的移动操作。仅评测听觉定位、回声测距、静态视频理解或语音指令跟随的工作列在[支撑研究](docs/related.md)。
+本版整理于 **2026-12-23**，共 **143 篇**，其中 60 篇主线、8 篇综述、75 篇支撑研究。条目按工作去重，独立项目另列。85 篇附有作者项目或配套资源入口。主线包括把听觉和视觉用于移动决策的工作、直接支撑这些实验的平台，以及需要到达目标的移动操作。仅评测听觉定位、回声测距、静态视频理解或语音指令跟随的工作列在[支撑研究](docs/related.md)。
 
 检索词包括 *audio-visual navigation*、*semantic AudioGoal*、*sound source navigation*、*robot audition*、*active listening*、*acoustic mapping*。结合作者仓库、公开摘要、会议目录和引文索引筛选。这是按问题组织的选读，不保证穷尽文献。部分条目仅核对了题录、摘要或项目页，论文链接未全部逐页访问。文中的实验数值均注明出处，未自行复现实验。
 
